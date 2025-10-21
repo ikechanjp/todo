@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+package-lock.json
 
 # Environment variables
 .env
@@ -7,6 +8,13 @@ node_modules/
 # Build output
 build/
 dist/
+
+# Output files
+*.md
+!README.md
+
+# Test PDFs (optional - remove this line if you want to commit test PDFs)
+*.pdf
 
 # IDE specific files
 .vscode/
@@ -17,3 +25,8 @@ dist/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
