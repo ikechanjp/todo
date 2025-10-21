@@ -3,25 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Todo List</title>
+    <title>PDF to Markdown Converter</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
-    <div class="todo-container">
-        <header class="todo-header">
-            <h1 class="todo-title">AI Todo List</h1>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">PDF to Markdown</h1>
+            <p class="app-subtitle">PDFファイルをMarkdown形式に変換</p>
         </header>
-        
-        <div class="input-section">
-            <input type="text" class="todo-input" placeholder="新しいタスクを入力...">
-            <button class="add-button">追加</button>
+
+        <!-- ファイルアップロードエリア -->
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h3 class="upload-title">PDFファイルをドロップ</h3>
+                <p class="upload-text">または</p>
+                <label class="upload-button">
+                    ファイルを選択
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </label>
+            </div>
         </div>
-        
-        <ul class="todo-list">
-            <!-- タスクアイテムがここに動的に追加される -->
-        </ul>
+
+        <!-- 変換オプション -->
+        <div class="options-section" id="optionsSection" style="display: none;">
+            <h3 class="section-title">変換オプション</h3>
+            <div class="options-grid">
+                <label class="option-item">
+                    <input type="checkbox" id="optMetadata" checked>
+                    <span>メタデータを含める</span>
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" id="optHeadings" checked>
+                    <span>見出しを検出</span>
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" id="optLists" checked>
+                    <span>箇条書きを検出</span>
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" id="optAutoLink" checked>
+                    <span>URLをリンク化</span>
+                </label>
+                <label class="option-item">
+                    <input type="checkbox" id="optRemovePageNumbers">
+                    <span>ページ番号を削除</span>
+                </label>
+            </div>
+            <button class="convert-button" id="convertButton">Markdownに変換</button>
+        </div>
+
+        <!-- プログレス表示 -->
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">変換中...</p>
+        </div>
+
+        <!-- プレビュー＆ダウンロード -->
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <h3 class="section-title">変換結果</h3>
+                <div class="result-actions">
+                    <button class="action-button" id="copyButton">コピー</button>
+                    <button class="action-button primary" id="downloadButton">ダウンロード</button>
+                    <button class="action-button" id="resetButton">新規変換</button>
+                </div>
+            </div>
+            <div class="preview-container">
+                <textarea class="preview-text" id="previewText" readonly></textarea>
+            </div>
+            <div class="file-info" id="fileInfo"></div>
+        </div>
     </div>
+    <script>
+        // PDF.js の初期化
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
